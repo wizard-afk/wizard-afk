@@ -1,80 +1,91 @@
-# Oi, eu sou Sara Gibmaier 👋
+<p align="center"><img src="assets/banner.svg" width="100%" alt="Sara Gibmaier. Dados, automação e desenvolvimento web."></p>
 
-## Sou formada em Ciência da Computação pela Unoesc Videira. Gosto de análise de dados, automação e desenvolvimento web.
+<p align="center"><a href="https://www.linkedin.com/in/saragibmaier"><img src="assets/linkedin.svg" height="52" alt="LinkedIn"></a></p>
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/saragibmaier)
+<p align="center"><img src="assets/sobre.svg" width="100%" alt="Formada em Ciência da Computação pela Unoesc Videira. Afinidade com análise de dados, automação e desenvolvimento web."></p>
 
-# Meu TCC: prever o desempenho de anúncios
+<h1 align="center">Projetos</h1>
 
-### Qual modelo prevê melhor o ROAS e o CPA de amanhã: ARIMA, Prophet ou XGBoost?
+<p align="center">
+<a href="https://github.com/wizard-afk/Compiladores_meme"><img src="assets/meme.svg" width="49%" alt="Compiladores_meme: uma linguagem feita de memes brasileiros que é transpilada para Python. Ver projeto."></a>
+<a href="https://github.com/wizard-afk/dio-lab-assistente-investimentos-rpa-n8n"><img src="assets/assistente.svg" width="49%" alt="Assistente de investimentos em n8n e Python: cruza perfis e escreve mensagens sob medida. Ver projeto."></a>
+</p>
 
-Foi o que Nicole Tomazoni Pelentir e eu investigamos, com orientação da Dra. Luciana Menon. ROAS é o retorno sobre o investimento em anúncios; CPA é o custo por aquisição.
-
-![Erro médio em relação ao baseline. ROAS: XGBoost 38,5% menor e Prophet 33,9% menor. CPA: Prophet 43% menor.](tcc-resultados.svg)
-
-### O Prophet teve o menor erro no CPA e o XGBoost, no ROAS.
-
-Nos dois casos, a diferença entre eles não foi estatisticamente significativa (Friedman e Nemenyi, α = 0,05).
+<h1 align="center">Pesquisa</h1>
 
 <details>
-<summary><h3>📊 Ver os números</h3></summary>
+<summary><h2>TCC - Previsão de séries temporais</h2></summary>
 
-| Métrica | Menor erro | MAE | Redução vs. baseline |
-|---|---|---|---|
-| **ROAS** | XGBoost | 25,68 | 38,5% |
-| **CPA** | Prophet | R$ 1,14 | 43,0% |
+<h2 align="center">COMPARAÇÃO DE MODELOS PREDITIVOS PARA MÉTRICAS DE MARKETING DIGITAL: um estudo baseado em séries temporais de ROAS e CPA</h2>
+
+<h3>Qual modelo prevê melhor ROAS e CPA diários: ARIMA, Prophet ou XGBoost?</h3>
+
+<p>Foi isso que a Nicole Tomazoni Pelentir e eu buscamos investigar no nosso TCC, orientadas pela Dra. Luciana Menon.</p>
+
+<p align="center"><img src="assets/tcc.svg" width="75%" alt="Erro médio (MAE) em relação ao baseline. CPA: Prophet 43,0% menor, XGBoost 26,5% menor, ARIMA 4,5% menor. ROAS: XGBoost 38,5% menor, Prophet 33,9% menor, ARIMA sem ganho."></p>
+
+<p>Com o estudo, concluímos que o Prophet teve o menor erro no CPA e o XGBoost, no ROAS. Nos dois casos, a diferença entre esses dois modelos não foi significativa no teste de Nemenyi.</p>
+
+<h3>Como treinamos os modelos (Python, estatística e machine learning)</h3>
+
+<p align="center"><img src="assets/treino.svg" width="75%" alt="Validação walk-forward: o modelo treina com os dados até ontem, prevê o dia seguinte, a janela avança um dia e o treino recomeça."></p>
+
+<p>Tudo foi implementado em <b>Python</b>, com 608 dias de dados reais de uma empresa de cosméticos (mídia paga e vendas offline). Cada modelo fez 92 previsões fora da amostra de treino inicial, de junho a agosto de 2026.</p>
+
+<table>
+<tr><th></th><th>ARIMA</th><th>Prophet</th><th>XGBoost</th></tr>
+<tr><td><b>Abordagem</b></td><td>Estatística clássica</td><td>Modelo aditivo decomponível</td><td>Machine learning, com árvores de decisão</td></tr>
+<tr><td><b>Biblioteca</b></td><td>Statsmodels</td><td>Prophet</td><td>XGBoost</td></tr>
+<tr><td><b>Janela de treino</b></td><td>21 dias</td><td>ROAS: 50 dias<br>CPA: 365 dias</td><td>21 dias</td></tr>
+<tr><td><b>O que o modelo recebe</b></td><td>Histórico da própria métrica<br>ROAS: (0,1,2)<br>CPA: (0,1,1)</td><td>Até 23 regressores: ciclo comercial, dias da semana, feriados e histórico</td><td>21 defasagens da métrica<br>CPA: também ciclo e calendário</td></tr>
+</table>
+
+<p>Configurações completas na <a href="https://github.com/nicoletoazonipelentir/Documenta-o-Tcc">documentação pública do estudo</a>. O código e a base ficam em repositório privado.</p>
+
+<h3>Gráficos: valores reais e previstos</h3>
+
+<p>Clique em um gráfico para ampliar.</p>
+
+<p align="center">
+<a href="assets/grafico-cpa.png"><img src="assets/grafico-cpa.png" width="46%" alt="CPA de junho a agosto de 2026: valor real e previsões de cada método, e MAE por mês. O Prophet tem o menor erro em julho e agosto; o XGBoost, em junho."></a>
+<a href="assets/grafico-roas.png"><img src="assets/grafico-roas.png" width="46%" alt="ROAS de junho a agosto de 2026: valor real e previsões de cada método, e MAE por mês. O XGBoost tem o menor erro em junho e julho; o Prophet, em agosto."></a>
+</p>
+
+<h3>A diferença é estatisticamente significativa?</h3>
+
+<p>Usamos os testes de Friedman e Nemenyi, com 13 blocos de 7 dias e α = 0,05. Houve diferença entre os métodos nas duas métricas (p &lt; 0,001).</p>
+
+<ul>
+<li><b>CPA:</b> o Prophet superou o baseline e o ARIMA, sem diferença significativa para o XGBoost.</li>
+<li><b>ROAS:</b> XGBoost e Prophet superaram os demais, empatados estatisticamente entre si.</li>
+</ul>
+
+<p align="center"><img src="assets/grafico-nemenyi.png" width="60%" alt="Rankings médios do teste de Nemenyi. CPA: Prophet 1,2, XGBoost 2,2, baseline 3,2, ARIMA 3,4. ROAS: XGBoost 1,5, Prophet 1,8, baseline 3,3, ARIMA 3,4."></p>
+
+<p>Quanto menor o ranking, menor o erro. As barras ligam modelos sem diferença significativa.</p>
+
+<hr>
 
 </details>
 
 <details>
-<summary><h3>🔬 Ver como testamos</h3></summary>
+<summary><h2>Publicação no SIEPE - Segurança no desenvolvimento</h2></summary>
 
-- 608 dias de dados reais de mídia paga e vendas de uma empresa de cosméticos.
-- 92 previsões fora da amostra de treino inicial, de junho a agosto de 2026.
-- Previsão de um dia à frente, com novo treino a cada dia (walk-forward).
-- Baseline: mediana móvel de 15 dias.
+<h2 align="center">INTEGRAÇÃO DE MODELOS OWASP: uma abordagem complementar para segurança no desenvolvimento de software</h2>
 
-</details>
-
-O código fica em repositório privado porque inclui os dados da empresa.
-
-# Projeto em destaque
-
-## [Compiladores_meme](https://github.com/wizard-afk/Compiladores_meme)
-
-Uma linguagem de programação feita de memes brasileiros, com um compilador que a traduz para Python. Tem lexer, parser e gerador de código próprios, sem bibliotecas externas.
-
-```text
-olha ela saudar(nome):
-    devolva "Oi, " + nome
-
-receba visitante = "GitHub"
-Posso fala?(saudar(visitante))
-```
-
-<details>
-<summary><h3>🐍 Ver o Python que ele gera</h3></summary>
-
-```python
-def saudar(nome):
-    return ('Oi, ' + nome)
-visitante = 'GitHub'
-print(saudar(visitante))
-```
-
-Saída: `Oi, GitHub`
+<p align="center">
+<img src="assets/siepe-texto.svg" width="49%" alt="O estudo compara três referências de segurança da OWASP e mostra que, sozinha, cada uma deixa lacunas. Juntas, elas formam um ciclo completo: diagnóstico, verificação técnica e evolução da organização. Método: pesquisa qualitativa, com análise documental comparativa. Resultado: cerca de 70% das vulnerabilidades do Top 10 têm cobertura direta por requisitos do ASVS.">
+<a href="https://periodicos.unoesc.edu.br/siepe/article/view/37869"><img src="assets/owasp.svg" width="49%" alt="Publicado no SIEPE, Unoesc, 2025. ISSN 2237-6593. Integração de modelos OWASP: Top 10 para conscientizar, ASVS para verificar e SAMM para amadurecer. Ler publicação."></a>
+</p>
 
 </details>
 
-# Automação
+<h1 align="center">Tecnologias</h1>
 
-## [Assistente de investimentos](https://github.com/wizard-afk/dio-lab-assistente-investimentos-rpa-n8n)
+<p align="center"><img src="assets/tecnologias.svg" width="100%" alt="Python, SQL, pandas, NumPy, Google Planilhas, Looker, HTML, CSS, JavaScript, TypeScript, React, PHP, n8n, Git, GitHub, Claude Code, VS Code e Visual Studio"></p>
 
-Fluxo em n8n e Python que cruza o perfil de cada cliente com opções de investimento e gera mensagens personalizadas. Feito em um desafio da DIO.
+<h1 align="center">Competências</h1>
 
-# Tecnologias
+<p align="center"><img src="assets/competencias.svg" width="70%" alt="Soft skills: autonomia, capacidade analítica, foco na entrega, visão de negócio e trabalho em equipe. Do código ao negócio: mapeamento de processos, integração de sistemas, gestão de projetos, planejamento estratégico e relatórios de dados."></p>
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![PHP](https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white)
-![n8n](https://img.shields.io/badge/n8n-EA4B71?style=for-the-badge&logo=n8n&logoColor=white)
+<p align="center"><img src="assets/faixa.svg" width="100%" alt=""></p>

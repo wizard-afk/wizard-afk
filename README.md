@@ -11,6 +11,10 @@
 <a href="https://github.com/wizard-afk/dio-lab-assistente-investimentos-rpa-n8n"><img src="assets/assistente.svg" width="49%" alt="Assistente de investimentos em n8n e Python: cruza perfis e escreve mensagens sob medida. Ver projeto."></a>
 </p>
 
+<p align="center"><a href="https://wizard-afk.github.io/the-enchanted-library/"><img src="assets/biblioteca.svg" width="98.6%" alt="The Enchanted Library: jogo de navegador em que você decide qual livro cada morador da vila pode ler. Jogar agora."></a></p>
+
+<p align="center"><a href="https://wizard-afk.github.io/the-enchanted-library/">Jogar The Enchanted Library</a> · <a href="https://github.com/wizard-afk/the-enchanted-library">Ver o código</a></p>
+
 <h1 align="center">Pesquisa</h1>
 
 <details>
